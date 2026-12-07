@@ -1,0 +1,32 @@
+name: Ebuild problem
+description: emerge cannot install, update or run a Bonk package.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Remove passwords, proxy logins and tokens before posting.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - bonk-bin
+        - bonk-cli-bin
+        - bonk (live)
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: emerge --info
+      description: Output of `emerge --info`.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Command and output
+      render: text
+    validations:
+      required: true
