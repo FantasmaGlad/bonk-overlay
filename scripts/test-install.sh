@@ -1,8 +1,7 @@
 #!/bin/sh
-# Usage, in a Gentoo container holding the Portage tree: test-install.sh <overlay directory> <directory holding the release .deb files>
 set -eu
-overlay=$1
-dist=$2
+overlay=${1:?usage: test-install.sh <overlay directory> <directory of the release .deb files>}
+dist=${2:?usage: test-install.sh <overlay directory> <directory of the release .deb files>}
 arch=$(portageq envvar ARCH)
 check_version() {
   expected="bonk $(find "$overlay/sys-apps/bonk-bin" -name '*.ebuild' | sed 's/.*bonk-bin-\(.*\)\.ebuild/\1/')"
@@ -14,11 +13,9 @@ mkdir -p /etc/portage/repos.conf /etc/portage/package.accept_keywords /var/db/re
 cp -r "$overlay/." /var/db/repos/bonk/
 printf '[bonk]\nlocation = /var/db/repos/bonk\n' > /etc/portage/repos.conf/bonk.conf
 printf 'sys-apps/bonk-bin ~%s\nsys-apps/bonk-cli-bin ~%s\nsys-apps/bonk **\n' "$arch" "$arch" > /etc/portage/package.accept_keywords/bonk
-# The files come from the directory, checked against the Manifest: no download decides what is installed.
+# With the verified files in distfiles, Portage downloads none.
 cp "$dist"/*.deb /var/cache/distfiles/
-# Dependencies come from Gentoo's binary packages: compiling them takes the whole job.
 getuto
-# The live ebuild is only resolved: building it takes longer than the job.
 emerge --pretend --quiet --getbinpkg =sys-apps/bonk-9999
 emerge --quiet --getbinpkg sys-apps/bonk-bin
 check_version
