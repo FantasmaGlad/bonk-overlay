@@ -36,17 +36,21 @@ jobs:
         id: follow
         env:
           GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
         run: |
           version=$(gh release view --repo FantasmaGlad/Bonk --json tagName --jq '.tagName[1:]')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          # Every download counts in the release statistics: an hourly pass on a known release takes none.
+          if [ "$EVENT" = schedule ] && [ -e "sys-apps/bonk-bin/bonk-bin-$version.ebuild" ]; then exit 0; fi
           gh release download "v$version" --repo FantasmaGlad/Bonk --pattern '*.deb' --pattern SHA256SUMS --dir dist
           (cd dist && sha256sum --check --ignore-missing SHA256SUMS)
           for file in dist/*.deb; do
             gh attestation verify "$file" --repo FantasmaGlad/Bonk --source-ref "refs/tags/v$version" > /dev/null
           done
           bash scripts/update.sh "$version" dist
-          echo "version=$version" >> "$GITHUB_OUTPUT"
           if [ -n "$(git status --porcelain sys-apps)" ]; then echo "change=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.follow.outputs.change == 'true' || github.event_name != 'schedule'
         with:
           name: overlay
           path: |
