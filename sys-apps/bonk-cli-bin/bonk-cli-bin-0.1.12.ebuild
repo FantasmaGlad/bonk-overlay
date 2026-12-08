@@ -7,7 +7,7 @@ inherit optfeature unpacker
 
 DESCRIPTION="Write bootable images to USB drives, command line only"
 HOMEPAGE="https://bonk-os.app"
-RELEASE="https://github.com/FantasmaGlad/Bonk/releases/download/v${PV}"
+RELEASE="https://packages.bonk-os.app/dl/gentoo/v${PV}"
 SRC_URI="
 	amd64? ( ${RELEASE}/bonk-cli_${PV}-1_amd64.deb )
 	arm64? ( ${RELEASE}/bonk-cli_${PV}-1_arm64.deb )
