@@ -7,7 +7,7 @@ inherit optfeature unpacker xdg
 
 DESCRIPTION="Write bootable images to USB drives, with a window and a command line"
 HOMEPAGE="https://bonk-os.app"
-RELEASE="https://github.com/FantasmaGlad/Bonk/releases/download/v${PV}"
+RELEASE="https://packages.bonk-os.app/dl/gentoo/v${PV}"
 SRC_URI="
 	amd64? ( ${RELEASE}/bonk_${PV}-1_amd64.deb )
 	arm64? ( ${RELEASE}/bonk_${PV}-1_arm64.deb )
