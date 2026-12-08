@@ -42,7 +42,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           # Every download counts in the release statistics: an hourly pass on a known release takes none.
           if [ "$EVENT" = schedule ] && [ -e "sys-apps/bonk-bin/bonk-bin-$version.ebuild" ]; then exit 0; fi
-          gh release download "v$version" --repo FantasmaGlad/Bonk --pattern '*.deb' --pattern SHA256SUMS --dir dist
+          gh release download "v$version" --repo FantasmaGlad/Bonk --pattern '*.deb' --pattern '*.ebuild' --pattern SHA256SUMS --dir dist
           (cd dist && sha256sum --check --ignore-missing SHA256SUMS)
           for file in dist/*.deb; do
             gh attestation verify "$file" --repo FantasmaGlad/Bonk --source-ref "refs/tags/v$version" > /dev/null
