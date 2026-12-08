@@ -33,11 +33,11 @@ sudo emaint sync --repo bonk
 
 | Package | Command | Requirements |
 | :--- | :--- | :--- |
-| <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="Bonk">&nbsp;**bonk-bin** | `sudo emerge --autounmask sys-apps/bonk-bin` | glibc&nbsp;2.17+ |
+| <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="Bonk">&nbsp;**bonk-bin** | `sudo emerge --autounmask sys-apps/bonk-bin` | glibc&nbsp;2.17+, 2.27+ on riscv |
 | <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="Bonk">&nbsp;**bonk-cli-bin** | `sudo emerge --autounmask sys-apps/bonk-cli-bin` | glibc or musl |
 | <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="Bonk">&nbsp;**bonk** | `sudo emerge --autounmask =sys-apps/bonk-9999` | Rust&nbsp;1.89+ |
 
-`bonk-bin` and `bonk-cli-bin` install the files of the latest release, on amd64, arm64, x86 and riscv. `bonk-cli-bin` is Bonk without its window. `bonk` is the live ebuild: it builds the main branch on the machine, and the `gui` USE flag adds the window.
+`bonk-bin` and `bonk-cli-bin` install the files of the latest release, on amd64, arm64, x86 and riscv. `bonk-cli-bin` is the command line only build. `bonk` is the live ebuild: it builds the main branch on the machine, and the `gui` USE flag adds the window.
 
 The packages are keyworded for testing: `--autounmask` proposes the keyword change, `dispatch-conf` accepts it, then the same command installs.
 
@@ -47,7 +47,7 @@ The three install the `bonk` command, so only one can be installed at a time:
 
 ```bash
 sudo emerge --unmerge sys-apps/bonk-bin
-sudo emerge sys-apps/bonk-cli-bin
+sudo emerge --autounmask sys-apps/bonk-cli-bin
 ```
 
 To go back, unmerge `bonk-cli-bin`, then install `bonk-bin`.
