@@ -1,5 +1,5 @@
 # Copyright 2026 FantasmaGlad
-# Distributed under the terms of the MIT License
+# Distributed under the terms of the Bonk View-Only License
 
 EAPI=8
 
