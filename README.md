@@ -56,7 +56,7 @@ To go back, unmerge `bonk-cli-bin`, then install `bonk-bin`.
 
 View-only, all rights reserved: [LICENSE](LICENSE).
 
-Report a vulnerability as described in [SECURITY.md](docs/SECURITY.md). Contributions: [CONTRIBUTING.md](docs/CONTRIBUTING.md).
+Report a vulnerability as described in [SECURITY.md](docs/SECURITY.md). Contributions: [CONTRIBUTING.md](docs/CONTRIBUTING.md). Conduct: [CODE_OF_CONDUCT.md](docs/CODE_OF_CONDUCT.md).
 
 ## Related
 
