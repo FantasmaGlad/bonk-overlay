@@ -13,7 +13,6 @@ mkdir -p /etc/portage/repos.conf /etc/portage/package.accept_keywords /var/db/re
 cp -r "$overlay/." /var/db/repos/bonk/
 printf '[bonk]\nlocation = /var/db/repos/bonk\n' > /etc/portage/repos.conf/bonk.conf
 printf 'sys-apps/bonk-bin ~%s\nsys-apps/bonk-cli-bin ~%s\nsys-apps/bonk **\n' "$arch" "$arch" > /etc/portage/package.accept_keywords/bonk
-# With the verified files in distfiles, Portage downloads none.
 cp "$dist"/*.deb /var/cache/distfiles/
 getuto
 emerge --pretend --quiet --getbinpkg =sys-apps/bonk-9999
