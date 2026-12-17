@@ -37,7 +37,7 @@ sudo emaint sync --repo bonk
 | <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="Bonk">&nbsp;**bonk-cli-bin** | `sudo emerge --autounmask sys-apps/bonk-cli-bin` | glibc or musl |
 | <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="Bonk">&nbsp;**bonk** | `sudo emerge --autounmask =sys-apps/bonk-9999` | Rust&nbsp;1.89+ |
 
-`bonk-bin` and `bonk-cli-bin` install the files of the latest release, on amd64, arm64, x86 and riscv. `bonk-cli-bin` is the command line only build. `bonk` is the live ebuild: it builds the main branch on the machine, and the `gui` USE flag adds the window.
+`bonk-bin` and `bonk-cli-bin` install the files of the latest release, on amd64, arm64, x86 (SSE2) and riscv. `bonk-cli-bin` is the command line only build. `bonk` is the live ebuild: it builds the main branch on the machine, and the `gui` USE flag adds the window.
 
 The packages are keyworded for testing: `--autounmask` proposes the keyword change, `dispatch-conf` accepts it, then the same command installs.
 
@@ -66,6 +66,7 @@ Report a vulnerability as described in [SECURITY.md](docs/SECURITY.md). Contribu
 | <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="BonkWeb">&nbsp;**[BonkWeb](https://github.com/FantasmaGlad/BonkWeb)** | [bonk-os.app](https://bonk-os.app) | website |
 | <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="bonk-catalog">&nbsp;**[bonk-catalog](https://github.com/FantasmaGlad/bonk-catalog)** | [catalog.bonk-os.app](https://catalog.bonk-os.app) | image catalog |
 | <img src="docs/icons/linux.svg" width="20" height="20" valign="middle" alt="bonk-packages">&nbsp;**[bonk-packages](https://github.com/FantasmaGlad/bonk-packages)** | [packages.bonk-os.app](https://packages.bonk-os.app) | package repositories |
-| <img src="docs/icons/homebrew.svg" width="20" height="20" valign="middle" alt="homebrew-bonk">&nbsp;**[homebrew-bonk](https://github.com/FantasmaGlad/homebrew-bonk)** |  | Homebrew tap |
+| <img src="docs/icons/homebrew.svg" width="20" height="20" valign="middle" alt="homebrew-bonk">&nbsp;**[homebrew-bonk](https://github.com/FantasmaGlad/homebrew-bonk)** | [packages.bonk-os.app](https://packages.bonk-os.app/#homebrew) | Homebrew tap |
+| <img src="docs/icons/gentoo.svg" width="20" height="20" valign="middle" alt="bonk-overlay">&nbsp;**[bonk-overlay](https://github.com/FantasmaGlad/bonk-overlay)** | [packages.bonk-os.app](https://packages.bonk-os.app/#portage) | Gentoo overlay |
 | <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="bonk-security">&nbsp;**[bonk-security](https://github.com/FantasmaGlad/bonk-security)** | [security.bonk-os.app](https://security.bonk-os.app) | security site |
 | <img src="docs/icons/bonk-collaboration.png" width="20" height="20" valign="middle" alt="bonk-collaboration">&nbsp;**[bonk-collaboration](https://github.com/FantasmaGlad/bonk-collaboration)** | [docs.bonk-os.app](https://docs.bonk-os.app) | project documentation |
