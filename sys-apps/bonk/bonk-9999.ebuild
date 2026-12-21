@@ -7,7 +7,7 @@ RUST_MIN_VER="1.89.0"
 
 inherit cargo git-r3 optfeature xdg
 
-DESCRIPTION="Write bootable images to USB drives, with a window and a command line"
+DESCRIPTION="Writes bootable images to USB drives and burns discs, with a window and a command line"
 HOMEPAGE="https://bonk-os.app"
 EGIT_REPO_URI="https://github.com/FantasmaGlad/Bonk.git"
 
