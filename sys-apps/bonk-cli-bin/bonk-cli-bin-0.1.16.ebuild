@@ -3,9 +3,9 @@
 
 EAPI=8
 
-inherit optfeature unpacker
+inherit optfeature shell-completion unpacker
 
-DESCRIPTION="Write bootable images to USB drives, command line only"
+DESCRIPTION="Writes bootable images to USB drives and burns discs, command line only"
 HOMEPAGE="https://bonk-os.app"
 RELEASE="https://packages.bonk-os.app/dl/gentoo/v${PV}"
 SRC_URI="
@@ -34,6 +34,9 @@ src_install() {
 	dobin usr/bin/bonk
 	gunzip usr/share/man/man1/*.gz || die
 	doman usr/share/man/man1/*.1
+	dobashcomp usr/share/bash-completion/completions/bonk
+	dozshcomp usr/share/zsh/vendor-completions/_bonk
+	dofishcomp usr/share/fish/vendor_completions.d/bonk.fish
 }
 
 pkg_postinst() {

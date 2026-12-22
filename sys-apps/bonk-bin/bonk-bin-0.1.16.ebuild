@@ -3,9 +3,9 @@
 
 EAPI=8
 
-inherit optfeature unpacker xdg
+inherit optfeature shell-completion unpacker xdg
 
-DESCRIPTION="Write bootable images to USB drives, with a window and a command line"
+DESCRIPTION="Writes bootable images to USB drives and burns discs, window and command line"
 HOMEPAGE="https://bonk-os.app"
 RELEASE="https://packages.bonk-os.app/dl/gentoo/v${PV}"
 SRC_URI="
@@ -34,9 +34,12 @@ QA_PREBUILT="usr/bin/bonk"
 src_install() {
 	dobin usr/bin/bonk
 	insinto /usr/share
-	doins -r usr/share/applications usr/share/icons
+	doins -r usr/share/applications usr/share/icons usr/share/metainfo
 	gunzip usr/share/man/man1/*.gz || die
 	doman usr/share/man/man1/*.1
+	dobashcomp usr/share/bash-completion/completions/bonk
+	dozshcomp usr/share/zsh/vendor-completions/_bonk
+	dofishcomp usr/share/fish/vendor_completions.d/bonk.fish
 }
 
 pkg_postinst() {
