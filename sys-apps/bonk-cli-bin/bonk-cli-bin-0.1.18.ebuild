@@ -3,16 +3,16 @@
 
 EAPI=8
 
-inherit optfeature shell-completion unpacker xdg
+inherit optfeature shell-completion unpacker
 
-DESCRIPTION="Writes bootable images to USB drives and burns discs, window and command line"
+DESCRIPTION="Writes bootable images to USB drives and burns discs, command line only"
 HOMEPAGE="https://bonk-os.app"
 RELEASE="https://packages.bonk-os.app/dl/gentoo/v${PV}"
 SRC_URI="
-	amd64? ( ${RELEASE}/bonk_${PV}-1_amd64.deb )
-	arm64? ( ${RELEASE}/bonk_${PV}-1_arm64.deb )
-	riscv? ( ${RELEASE}/bonk_${PV}-1_riscv64.deb )
-	x86? ( ${RELEASE}/bonk_${PV}-1_i386.deb )
+	amd64? ( ${RELEASE}/bonk-cli_${PV}-1_amd64.deb )
+	arm64? ( ${RELEASE}/bonk-cli_${PV}-1_arm64.deb )
+	riscv? ( ${RELEASE}/bonk-cli_${PV}-1_riscv64.deb )
+	x86? ( ${RELEASE}/bonk-cli_${PV}-1_i386.deb )
 "
 S="${WORKDIR}"
 
@@ -24,17 +24,15 @@ REQUIRED_USE="x86? ( cpu_flags_x86_sse2 )"
 RESTRICT="strip"
 
 RDEPEND="
-	sys-libs/glibc
 	!sys-apps/bonk
-	!sys-apps/bonk-cli-bin
+	!sys-apps/bonk-bin
 "
 
 QA_PREBUILT="usr/bin/bonk"
 
 src_install() {
 	dobin usr/bin/bonk
-	insinto /usr/share
-	doins -r usr/share/applications usr/share/icons usr/share/metainfo
+	dodoc usr/share/doc/bonk-cli/THIRD-PARTY-NOTICES.txt
 	gunzip usr/share/man/man1/*.gz || die
 	doman usr/share/man/man1/*.1
 	dobashcomp usr/share/bash-completion/completions/bonk
@@ -43,6 +41,5 @@ src_install() {
 }
 
 pkg_postinst() {
-	xdg_pkg_postinst
 	optfeature "writing without root" "sys-fs/udisks sys-auth/polkit"
 }
